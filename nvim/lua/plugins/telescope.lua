@@ -30,7 +30,6 @@ vim.keymap.set('n', '<leader>fg', builtin.live_grep,  { desc = 'Live Grep' })
 vim.keymap.set('n', '<leader>fb', builtin.buffers,    { desc = 'List Buffers' })
 vim.keymap.set('n', '<leader>fh', builtin.help_tags,  { desc = 'Help Tags' })
 vim.keymap.set('n', '<leader>fr', builtin.resume,     { desc = 'Resume Last Search' })
-vim.keymap.set('n', '<leader>fd', builtin.diagnostics,{ desc = 'LSP Diagnostics' })
 
 require('telescope').setup {
   defaults = {

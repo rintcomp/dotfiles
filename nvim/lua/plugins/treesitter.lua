@@ -1,5 +1,5 @@
 require('nvim-treesitter.configs').setup {
-  ensure_installed = { "c", "cpp", "python", "lua", "javascript", "html", "css", "rust", "go", "bash", "json", "yaml", "markdown" },
+  ensure_installed = { "c", "cpp", "python", "lua", "javascript", "html", "css", "rust", "go", "bash", "json", "yaml", "markdown", "asm" },
   sync_install = false,
   auto_install = true,
   highlight = {
