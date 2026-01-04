@@ -1,7 +1,6 @@
 -- luacheck: globals vim
 
 vim.keymap.set("i", "<C-c>", "<Nop>", { noremap = true, silent = true })
-vim.keymap.set("i", "<C-c>", "<Nop>", { noremap = true, silent = true })
 vim.keymap.set("v", "<C-c>", "<Nop>", { noremap = true, silent = true })
 
 vim.keymap.set("i", "jk", "<Esc>", { noremap = true, silent = true })
@@ -10,6 +9,7 @@ vim.keymap.set("x", "fd", "<Esc>", { noremap = true, silent = true })
 
 vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<CR>", { desc = "Toggle File Tree" })
 vim.keymap.set("n", "<leader>r", "<cmd>NvimTreeRefresh<CR>", { desc = "Refresh File Tree" })
+vim.keymap.set("n", "<leader>e", ":Explore<CR>")
 
 vim.keymap.set("n", "<leader>w", ":w<CR>")
 

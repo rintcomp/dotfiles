@@ -76,6 +76,44 @@ require("packer").startup(function(use)
 		end,
 	})
 
+	use({
+		"windwp/nvim-autopairs",
+		config = function()
+			require("plugins.autopairs")
+		end,
+	})
+
+	use({
+		"lukas-reineke/indent-blankline.nvim",
+		config = function()
+			require("plugins.indentline")
+		end,
+	})
+
+	use({
+		"nvim-telescope/telescope.nvim",
+		branch = "master",
+		requires = { "nvim-lua/plenary.nvim" },
+		config = function()
+			require("plugins.telescope")
+		end,
+	})
+
+	-- LSP
+	use({
+		"williamboman/mason.nvim",
+		config = function()
+			require("mason").setup()
+		end,
+	})
+	use({ "williamboman/mason-lspconfig.nvim" })
+	use({
+		"neovim/nvim-lspconfig",
+		config = function()
+			require("plugins.lsp")
+		end,
+	})
+
 	-- Autocomplete
 	use({
 		"hrsh7th/nvim-cmp",
@@ -114,6 +152,7 @@ require("packer").startup(function(use)
 				c = { "clangtidy" },
 				cpp = { "clangtidy" },
 				go = { "golangci_lint" },
+				go = { "golangci-lint" },
 				rust = { "clippy" },
 			}
 			vim.api.nvim_create_autocmd({ "BufWritePost" }, {
