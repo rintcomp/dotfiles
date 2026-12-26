@@ -3,7 +3,6 @@
 
 # Path to your Oh My Zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
-
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time Oh My Zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
@@ -11,7 +10,8 @@ export ZSH="$HOME/.oh-my-zsh"
 ZSH_THEME=""
 #ZSH_THEME=""
 autoload -U colors && colors
-PROMPT='%n: %~ > '
+# Personal shell prompt.
+PROMPT='%~%% '
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -100,12 +100,32 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-#alias ea="eza -lha"
-alias ea="ls -all"
-export PATH="/opt/local/lib/postgresql15/bin:$PATH"
+alias s="source ~/.zshrc"
+alias ea="ls -lha"
+alias mg="glances"
+alias m="clear && make clean && make"
+alias lg="lazygit"
+alias bp="rg --files | fzf | xargs bat --style=numbers --color=always"
+alias cf="~/collect_files.sh"
+alias v="nvim"
+alias wai="whoami"
+alias c="clear"
+
+
 export PATH=$PATH:$(go env GOPATH)/bin
+eval "$(rbenv init - zsh)"
+export PATH="$(go env GOPATH)/bin:$PATH"
 
-export PATH=$PATH:$HOME/.local/bin
+# >>> torcurl >>>
+TOR_CONTEXT="$(openssl rand -hex 16)"
 
-# Added by Windsurf
-export PATH="$HOME/.codeium/windsurf/bin:$PATH"
+torcurl() {
+  command curl \
+    --proxy socks5h://127.0.0.1:9050 \
+    --proxy-user "${TOR_CONTEXT}:${TOR_CONTEXT}" \
+    "$@"
+}
+# <<< torcurl <<<
+
+# Created by `pipx` on 2026-11-11 15:25:52
+export PATH="$PATH:$HOME/.local/bin"

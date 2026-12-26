@@ -15,66 +15,6 @@ require("packer").startup(function(use)
 	use("blazkowolf/gruber-darker.nvim")
 
 	use({ "nvim-treesitter/nvim-treesitter", run = ":TSUpdate" })
-	use({
-		"windwp/nvim-autopairs",
-		config = function()
-			require("plugins.autopairs")
-		end,
-	})
-	use({
-		"nvim-tree/nvim-tree.lua",
-		config = function()
-			require("plugins.nvim-tree")
-		end,
-	})
-	use({
-		"romgrk/barbar.nvim",
-		config = function()
-			require("plugins.barbar")
-		end,
-	})
-	use({
-		"lukas-reineke/indent-blankline.nvim",
-		config = function()
-			require("plugins.indentline")
-		end,
-	})
-	use({
-		"numToStr/Comment.nvim",
-		config = function()
-			require("plugins.comment")
-		end,
-	})
-	use({
-		"nvim-tree/nvim-web-devicons",
-		config = function()
-			require("plugins.devicons")
-		end,
-	})
-	use("nvim-lua/plenary.nvim")
-	use({
-		"nvim-telescope/telescope.nvim",
-		branch = "master",
-		requires = { "nvim-lua/plenary.nvim" },
-		config = function()
-			require("plugins.telescope")
-		end,
-	})
-
-	-- LSP
-	use({
-		"williamboman/mason.nvim",
-		config = function()
-			require("mason").setup()
-		end,
-	})
-	use({ "williamboman/mason-lspconfig.nvim" })
-	use({
-		"neovim/nvim-lspconfig",
-		config = function()
-			require("plugins.lsp")
-		end,
-	})
 
 	use({
 		"windwp/nvim-autopairs",
@@ -151,7 +91,6 @@ require("packer").startup(function(use)
 				sh = { "shellcheck" },
 				c = { "clangtidy" },
 				cpp = { "clangtidy" },
-				go = { "golangci_lint" },
 				go = { "golangci-lint" },
 				rust = { "clippy" },
 			}

@@ -1,0 +1,7 @@
+.DS_Store
+.#*
+**/plugin/packer_compiled.lua
+**/all_files.txt
+.gitconfig
+.taskrc
+wireshark/
