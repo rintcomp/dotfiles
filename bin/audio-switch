@@ -1,0 +1,98 @@
+
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+SPEAKERS="alsa_output.pci-0000_00_1b.0.analog-stereo"
+HEADPHONES="bluez_output.88_92_CC_95_C7_E2."
+HDMI="alsa_output.pci-0000_01_00.1.hdmi-stereo"
+
+die() {
+    printf 'audio-switch: %s\n' "$*" >&2
+    exit 1
+}
+
+command -v wpctl >/dev/null || die "wpctl not found"
+
+get_sinks() {
+    wpctl status -n | awk '
+        /Sinks:/   { sinks=1; next }
+        /Sources:/ { sinks=0 }
+        sinks {
+            for (i=1; i<NF; i++) {
+                if ($i ~ /^[0-9]+\.$/) {
+                    id=$i
+                    sub(/\.$/, "", id)
+                    print id, $(i+1)
+                    break
+                }
+            }
+        }
+    '
+}
+
+get_default() {
+    wpctl inspect @DEFAULT_AUDIO_SINK@ |
+        awk -F '"' '/node.name = / { print $2; exit }'
+}
+
+switch_to() {
+    local target="$1"
+    local label="$2"
+    local id
+
+    id=$(get_sinks | awk -v target="$target" '
+        $2 == target ||
+        (substr(target, length(target), 1) == "." &&
+         index($2, target) == 1) {
+            print $1
+            exit
+        }
+    ')
+
+    [[ -n "$id" ]] || die "$label unavailable"
+
+    wpctl set-default "$id"
+    printf 'Audio output: %s\n' "$label"
+}
+
+case "${1:-toggle}" in
+    toggle)
+        current=$(get_default)
+
+        if [[ "$current" == "$HEADPHONES"* ]]; then
+            switch_to "$SPEAKERS" "Speakers"
+        else
+            switch_to "$HEADPHONES" "Sony WF-C510"
+        fi
+        ;;
+    speakers)
+        switch_to "$SPEAKERS" "Speakers"
+        ;;
+    headphones)
+        switch_to "$HEADPHONES" "Sony WF-C510"
+        ;;
+    hdmi)
+        switch_to "$HDMI" "HDMI"
+        ;;
+    list)
+        get_sinks
+        ;;
+    status)
+        get_default
+        ;;
+    -h|--help|help)
+        echo "Usage: audio-switch [COMMAND]"
+        echo
+        echo "  toggle       Toggle speakers/headphones"
+        echo "  speakers     Switch to speakers"
+        echo "  headphones   Switch to Sony WF-C510"
+        echo "  hdmi         Switch to HDMI"
+        echo "  list         List available outputs"
+        echo "  status       Show default output"
+        ;;
+    *)
+        die "Unknown command: $1 (see --help)"
+        ;;
+esac
+
