@@ -1,12 +1,28 @@
-# dotfiles
+cat > ~/dotfiles/README.md <<'EOF'
+# Arch Linux Dotfiles
 
-Portable configuration snapshots from this Mac. Copy tracked files back to their mapped locations to use them.
+Personal configuration files for an Arch Linux workstation.
 
-| Repository path | Machine path |
-| --- | --- |
-| Root dotfiles such as `.zshrc` and `.tmux.conf` | `~/` |
-| `nvim/`, `kitty/`, `fontconfig/`, `neofetch/` | `~/.config/<directory>/` |
-| `configs-nvim/` | `~/.config/configs-nvim/` (alternate Neovim configs) |
-| `config-root/` | `~/.config/` |
+## Components
 
-Machine-specific identity, paths and network settings are omitted. In particular, Git identity, Taskwarrior data location, Wireshark settings, credentials, cookies, sessions, histories, caches, plugin installations, generated files and font binaries are not tracked. Keep personal shell aliases and paths in a local file outside this repository.
+| Component | Configuration | Target |
+|-----------|---------------|--------|
+| Hyprland | `hypr/hyprland.lua` | `~/.config/hypr/hyprland.lua` |
+| Kitty | `kitty/kitty.conf` | `~/.config/kitty/kitty.conf` |
+
+## Dependencies
+
+- Hyprland
+- Kitty
+- Iosevka (`ttc-iosevka`)
+
+## Configuration management
+
+Configuration files are maintained in this repository and
+connected to their system locations through symbolic links.
+
+## Branches
+
+- `main` — original macOS configuration.
+- `arch-linux` — Arch Linux configuration.
+EOF
