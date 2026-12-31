@@ -1,7 +1,19 @@
 .DS_Store
+
+# Editor temporary files
 .#*
+*.swp
+*.swo
+*~
+*.bak
+*.backup
+*.pre-*
+
+# Generated files
 **/plugin/packer_compiled.lua
 **/all_files.txt
+
+# Local configuration
 .gitconfig
 .taskrc
 wireshark/
